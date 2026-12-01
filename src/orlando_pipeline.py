@@ -860,44 +860,65 @@ right.set_title("Holdout · January–October 2026")
 label_bars(right, holdout_rates, "{:.2%}")
 save(figure, "closure-risk.png")
 
-# Every district and every business type, with each district's leader outlined and the evidence behind it.
+# Every district and every business type. Types that reach 30% somewhere get their own fully labeled panel;
+# the long tail sits in a compact panel that labels only cells of 5% or more. One blue ramp, light to dark.
+from matplotlib.colors import LinearSegmentedColormap, Normalize
 LABEL = {"23": "Constr-\nuction", "31-33": "Manufac-\nturing", "42": "Whole-\nsale", "44-45": "Retail\ntrade",
          "48-49": "Trans-\nport", "51": "Infor-\nmation", "52": "Finance", "53": "Real\nestate", "54": "Profes-\nsional",
          "56": "Admin.\nsupport", "61": "Educa-\ntion", "62": "Health\ncare", "71": "Arts &\nrecreation",
          "72": "Food &\nlodging", "81": "Other\nservices"}
+BLUES = LinearSegmentedColormap.from_list("blues", ["#f4f8fd", "#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"])
+shade = Normalize(vmin=0, vmax=0.7)
 heat = opening_mix.pivot(index="district", columns="sector", values="probability")
 heat = heat[heat.mean().sort_values(ascending=False).index]                      # most common types first
 leader, ranked = heat.idxmax(axis=1), np.sort(heat.to_numpy(), axis=1)
 margin = pd.Series(ranked[:, -1] - ranked[:, -2], index=heat.index)
-heat = heat.loc[heat.max(axis=1).sort_values(ascending=False).index]             # most decided districts first
+heat = heat.loc[heat.max(axis=1).sort_values(ascending=False).index]             # clearest leader first
 year = panel.loc[panel.month.between(FORECAST_MONTH - pd.DateOffset(months=13), FORECAST_MONTH - pd.DateOffset(months=2))]
 openings_12m = year.groupby("district").openings.sum().reindex(heat.index).astype(int)
 shown = pd.concat([heat, heat.mean().to_frame("All 12 districts (average)").T])
+major = [c for c in shown.columns if heat[c].max() >= 0.30]
+minor = [c for c in shown.columns if c not in major]
 
-figure, axis = plt.subplots(figsize=(17, 8.6))
-image = axis.imshow(shown, cmap="YlGnBu", vmin=0, vmax=0.7, aspect="auto")
-axis.set_xticks(range(shown.shape[1]), [f"{LABEL[c]}\n({c})" for c in shown.columns], fontsize=8.5)
-axis.set_yticks(range(len(shown)), shown.index, fontsize=10)
-axis.tick_params(top=True, labeltop=True, bottom=False, labelbottom=False, length=0)
-axis.axhline(len(heat) - 0.5, color="white", linewidth=4)
-for (i, j), value in np.ndenumerate(shown.to_numpy()):
-    is_leader = i < len(heat) and shown.columns[j] == leader[shown.index[i]]
-    axis.text(j, i, f"{value:.1%}", ha="center", va="center", fontsize=8.5, fontweight="bold" if is_leader else "normal",
-              color="white" if value > 0.38 else INK)
-    if is_leader:
-        axis.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor=WARM, linewidth=2.5))
+figure = plt.figure(figsize=(17, 8.8))
+grid = figure.add_gridspec(1, 4, width_ratios=[len(major) * 1.35, len(minor) * 0.78, 1.7, 0.18], wspace=0.04)
+panels = [(figure.add_subplot(grid[0]), major, 0.0, "Types that reach 30% or more in some district"),
+          (figure.add_subplot(grid[1]), minor, 0.05, "All other types (cells under 5% left blank)")]
+for axis, columns, floor, heading in panels:
+    block = shown[columns]
+    axis.imshow(block, cmap=BLUES, norm=shade, aspect="auto")
+    axis.set_xticks(range(len(columns)), [f"{LABEL[c]}\n({c})" for c in columns], fontsize=8.5)
+    axis.tick_params(top=True, labeltop=True, bottom=False, labelbottom=False, length=0)
+    axis.set_yticks(range(len(shown)), shown.index if axis is panels[0][0] else [], fontsize=10)
+    axis.axhline(len(heat) - 0.5, color="white", linewidth=5)
+    axis.set_title(heading, fontsize=10, color=INK, loc="left", pad=40)
+    for (i, j), value in np.ndenumerate(block.to_numpy()):
+        is_leader = i < len(heat) and columns[j] == leader[shown.index[i]]
+        if value >= floor or is_leader:
+            axis.text(j, i, f"{value:.1%}", ha="center", va="center", fontsize=9 if floor == 0 else 8,
+                      fontweight="bold" if is_leader else "normal", color="white" if value > 0.40 else INK)
+        if is_leader:
+            axis.add_patch(plt.Rectangle((j - 0.47, i - 0.47), 0.94, 0.94, fill=False, edgecolor=WARM, linewidth=2.5))
+    for spine in axis.spines.values():
+        spine.set_visible(False)
+
+evidence = figure.add_subplot(grid[2])
+evidence.set_xlim(0, 2); evidence.set_ylim(len(shown) - 0.5, -0.5); evidence.axis("off")
+evidence.set_title("Evidence", fontsize=10, color=INK, loc="left", pad=40)
+evidence.text(0.45, -0.75, "openings,\npast year", ha="center", va="bottom", fontsize=8.5, color=INK)
+evidence.text(1.45, -0.75, "lead over\n2nd type", ha="center", va="bottom", fontsize=8.5, color=INK)
 for i, district in enumerate(heat.index):
-    axis.text(shown.shape[1] - 0.3, i, f"{openings_12m[district]:>4,}    {margin[district]:>5.1%}",
-              va="center", fontsize=9, color=INK, family="monospace")
-axis.text(shown.shape[1] - 0.3, -0.95, "openings  lead over\nlast year  2nd type", va="bottom", fontsize=8.5, color=INK)
-axis.set_xlim(-0.5, shown.shape[1] + 2.2)
-colorbar = figure.colorbar(image, ax=axis, fraction=0.025, pad=0.01, format=plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-colorbar.set_label("Chance the next recorded opening is this type")
-axis.set_title("Opening Mix · December 2026 · every district and business type (NAICS sector)\n"
-               "Orange box = most likely type. Rows run from the clearest leader to the most even mix. "
-               "Each row sums to 100%.", fontsize=11, loc="left", pad=62)
-for spine in axis.spines.values():
-    spine.set_visible(False)
+    evidence.text(0.45, i, f"{openings_12m[district]:,}", ha="center", va="center", fontsize=9, color=INK)
+    evidence.text(1.45, i, f"{margin[district]:.1%}", ha="center", va="center", fontsize=9, color=INK)
+
+scale = figure.add_subplot(grid[3])
+figure.colorbar(plt.cm.ScalarMappable(norm=shade, cmap=BLUES), cax=scale,
+                format=plt.FuncFormatter(lambda v, _: f"{v:.0%}")).set_label("Chance the next recorded opening is this type")
+figure.suptitle("Opening Mix · December 2026 · chance the next recorded opening in each district is each business type",
+                x=0.125, ha="left", fontsize=13, fontweight="bold", color=INK, y=1.045)
+figure.text(0.125, 1.005, "Orange box = the district's most likely type. Rows run from the clearest leader to the most even "
+            "mix; each row adds to 100%. Low counts (Audubon Park: 3 openings) mean less certain shares.",
+            fontsize=9.5, color=INK)
 save(figure, "opening-mix-districts.png")
 
 college = opening_mix.query("district == 'College Park'").head(6).iloc[::-1]
