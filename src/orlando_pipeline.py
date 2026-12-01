@@ -901,7 +901,7 @@ assert all(checks.values())
 
 # The City can correct records dated before the cutoff. Compare today's download with the counts on December 1, 2026.
 drift = pd.DataFrame({"downloaded": [len(receipts), len(permits), len(code_cases)],
-                      "December 1, 2026": [40_127, 132_084, 32_048]},
+                      "December 1, 2026": [40_135, 132_086, 32_049]},
                      index=["receipt license lines", "permit applications", "code cases"])
 drift["change"] = drift.downloaded - drift["December 1, 2026"]
 display(drift)
@@ -993,6 +993,27 @@ for row in robustness.itertuples():
     print(f"{row.model}: \"{row.chosen}\" beats \"{row.baseline}\" in {row.share_of_resamples_won:.0%} of resamples, {verdict}.")
 
 # %% [markdown]
+# ### Are the latest closures still being recorded?
+# November 2026 is left out because its closures are still arriving. Is October complete? I compare each 2026 month's closure rate with the same month's average in 2023–2025, then rerun Closure Risk treating October as incomplete. The rule (only November is left out) was set before this check, so the check is reported rather than used to change the rule.
+
+# %%
+labeled = business_months.dropna(subset=["closed_this_month"])
+monthly_rate = labeled.groupby("month").closed_this_month.mean()
+seasonal = monthly_rate[monthly_rate.index.year.isin([2023, 2024, 2025])].groupby(lambda m: m.month).mean()
+recent = monthly_rate[monthly_rate.index.year == 2026]
+lag_check = pd.DataFrame({"closure_rate": recent, "same_month_2023_2025": recent.index.month.map(seasonal)})
+lag_check["ratio"] = lag_check.closure_rate / lag_check.same_month_2023_2025
+display(lag_check.round(4))
+without_october = run_risk(business_months.loc[business_months.month.ne("2026-10-01")], FORECAST_MONTH)[1]
+sensitivity = pd.concat([risk_checks.assign(holdout="January–October 2026"),
+                         without_october.assign(holdout="January–September 2026")])
+sensitivity = sensitivity.loc[sensitivity.selected, ["holdout", "method", "log_loss", "roc_auc", "observed_to_predicted", "released"]]
+display(sensitivity.round(4))
+print("If October is still incomplete, the 2026 closure rate was higher than measured and the model underpredicts it "
+      f"by a ratio of {sensitivity.observed_to_predicted.iloc[1]:.2f}. Its ranking still beats the baseline, but its "
+      "absolute probabilities should be read as a lower bound.")
+
+# %% [markdown]
 # ## 12. Export
 # The three outputs, the model checks and the figures go into one results ZIP.
 
@@ -1004,7 +1025,8 @@ tables = {"vacancy-screen.csv": screen, "closure-risk.csv": risk,
           "opening-mix-checks.csv": mix_checks, "continuity-checks.csv": continuity_checks,
           "receipt-cleaning-audit.csv": audit.rename("count").to_frame(), "district-match-rates.csv": match_rates,
           "market-report-context.csv": market, "market-report-grade.csv": market_grade.to_frame(),
-          "stress-tests.csv": stress, "model-robustness.csv": robustness, "api-drift.csv": drift}
+          "stress-tests.csv": stress, "model-robustness.csv": robustness, "closure-lag-check.csv": lag_check,
+          "closure-risk-sensitivity.csv": sensitivity, "api-drift.csv": drift}
 for name, table in tables.items():
     labeled_rows = table.index.name is not None or not pd.api.types.is_integer_dtype(table.index)
     table.to_csv(RESULTS / name, index=labeled_rows)
@@ -1019,5 +1041,5 @@ print(f"Saved {len(tables)} tables and {len(list(FIGURES.glob('*.png')))} figure
 # - The receipts' `received_date` is reset at each renewal and their last-issue date stopped updating around 2022, so neither is used. Some businesses that stopped operating without a recorded closure therefore still count as open.
 # - Suite numbers on receipts are inconsistent, so the Vacancy Screen works at the building level and misses a single empty suite in a building with other tenants still open.
 # - About 27% of receipt cases have no single industry and are left out of the Opening Mix. Cases that do not match a commercial or office building (hospitals and residential towers, for example) are left out of Closure Risk and the Vacancy Screen.
-# - The latest months of closures may still be incomplete, which can make the holdout look better calibrated than it is.
+# - Closures jumped in early 2026, and October 2026 may still be incomplete. Treating October as incomplete pushes Closure Risk past the calibration limit (section 11), so its probabilities are best read as a lower bound and its ranking as the main result.
 # - The market report describes 2023 and is context only; it does not enter any model.

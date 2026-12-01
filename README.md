@@ -4,9 +4,9 @@
 
 - [Open the GitHub notebook in Colab](https://colab.research.google.com/github/ajoiventures/Finalproject/blob/main/notebooks/Orlando_Vacancy_MVP.ipynb) · [Executed notebook](notebooks/Orlando_Vacancy_MVP.ipynb)
 - [Final report PDF](report/Orlando_Main_Street_Vacancy_Report.pdf) and [editable report](report/Orlando_Main_Street_Vacancy_Report.docx)
-- [Slide PDF](presentation/Orlando_Main_Street_Vacancy_URP6295.pdf)
-- [Practice Colab](https://colab.research.google.com/drive/1let19BMIpaq3gsquBOX25ooAGduXiBMS) and the [local practice notebook](notebooks/Orlando_Vacancy_Teaching.ipynb)
-- [Results ZIP](outputs/Orlando_Vacancy_Results.zip) · [Notebook source](src/orlando_pipeline.py) · [Technical review guide](AI_REVIEW.md) · [Claude project context](CLAUDE.md)
+- [Slide PDF](presentation/Orlando_Main_Street_Vacancy_URP6295.pdf) and [editable slides with speaker notes](presentation/Orlando_Main_Street_Vacancy_URP6295.pptx)
+- [Practice Colab](https://colab.research.google.com/github/ajoiventures/Finalproject/blob/main/notebooks/Orlando_Vacancy_Teaching.ipynb) and the [local practice notebook](notebooks/Orlando_Vacancy_Teaching.ipynb)
+- [Results ZIP](outputs/Orlando_Vacancy_Results.zip) · [Notebook source](src/orlando_pipeline.py) · [Technical review guide](AI_REVIEW.md)
 
 ## Urban question
 
@@ -18,9 +18,9 @@ Every source is downloaded live from a City of Orlando API and limited to record
 
 | Source | API | Used as |
 |---|---|---|
-| Business tax receipts | Socrata `7388-4re5` | 40,127 license lines become 36,462 receipt cases with opening and closing dates |
-| Permit applications | Socrata `ryhf-m453` | 132,084 applications: monthly district counts and recent permits at each building |
-| Code enforcement cases | Socrata `k6e8-nw6w` | 32,048 cases: monthly district counts |
+| Business tax receipts | Socrata `7388-4re5` | 40,135 license lines become 36,462 receipt cases with opening and closing dates |
+| Permit applications | Socrata `ryhf-m453` | 132,086 applications: monthly district counts and recent permits at each building |
+| Code enforcement cases | Socrata `k6e8-nw6w` | 32,049 cases: monthly district counts |
 | Main Street boundaries | ArcGIS `OrlandoMainStreetProgram` | The 12 districts |
 | Existing land use | ArcGIS `OrlandoExistingLandUse` | 3,879 commercial and office points on 2,689 building addresses |
 | Zoning | ArcGIS `OrlandoLUZoning` | Each building's zone |
@@ -42,20 +42,20 @@ The chance applies to the next recorded opening with a known business type. [Dis
 
 | Main Street district | Buildings to check | Businesses scored | Leading next opening | Chance |
 |---|---:|---:|---|---:|
-| Audubon Park Garden District | 5 | 32 | Retail trade | 30.7% |
-| City District | 15 | 852 | Professional services | 58.5% |
-| College Park | 9 | 195 | Other services | 23.2% |
-| Curry Ford West | 8 | 91 | Other services | 41.4% |
-| Gateway District | 15 | 300 | Health care and social assistance | 23.9% |
-| Ivanhoe Village | 13 | 273 | Health care and social assistance | 63.2% |
-| Mills 50 District | 24 | 367 | Health care and social assistance | 30.1% |
-| Parramore District | 5 | 145 | Health care and social assistance | 15.9% |
-| SoDo District | 18 | 423 | Health care and social assistance | 68.4% |
-| The Milk District | 16 | 213 | Other services | 18.7% |
-| Thornton Park District | 5 | 263 | Professional services | 66.4% |
-| West Lakes District | 13 | 261 | Food services and lodging | 22.1% |
+| Audubon Park Garden District | 5 | 32 | Retail trade | 30.3% |
+| City District | 15 | 852 | Professional services | 57.3% |
+| College Park | 9 | 195 | Other services | 23.7% |
+| Curry Ford West | 8 | 91 | Other services | 42.8% |
+| Gateway District | 15 | 300 | Other services | 23.5% |
+| Ivanhoe Village | 13 | 273 | Health care and social assistance | 59.6% |
+| Mills 50 District | 24 | 367 | Health care and social assistance | 29.4% |
+| Parramore District | 5 | 145 | Health care and social assistance | 15.8% |
+| SoDo District | 18 | 423 | Health care and social assistance | 70.8% |
+| The Milk District | 16 | 213 | Other services | 18.6% |
+| Thornton Park District | 5 | 263 | Professional services | 62.7% |
+| West Lakes District | 13 | 261 | Food services and lodging | 21.2% |
 
-In College Park, other services (23.24%) and professional services (23.23%) are effectively tied.
+In College Park other services leads at 23.7%, ahead of professional services at 21.3%.
 
 ## Figures
 
@@ -73,11 +73,11 @@ Each tool is trained on earlier data, chooses its method on a validation year, a
 | Opening Mix | Boosted supply and demand | 1.061 vs 1.610 | 100% |
 | Vacancy Screen | Permit-signal model | 0.240 vs 0.252 | 89% |
 
-The Vacancy Screen's gain is likely but not certain, because its holdout has about 440 buildings. A model of whether new businesses last a year did not beat the training average and is held back. Seven [stress tests](validation/stress-tests.csv) pass, including one that rewrites the history after June 2026 and confirms the June forecasts do not change. [Model checks](validation/) · [Resampling](validation/model-robustness.csv)
+The Vacancy Screen's gain is likely but not certain, because its holdout has about 440 buildings. A model of whether new businesses last a year did not beat the training average and is held back. Seven [stress tests](validation/stress-tests.csv) pass, including one that rewrites the history after June 2026 and confirms the June forecasts do not change. Closure Risk was also checked with October 2026 treated as incomplete: its ranking still beats the baseline, but its calibration ratio rises to 1.27, so its probabilities are best read as a lower bound. [Sensitivity](validation/closure-risk-sensitivity.csv) · [Model checks](validation/) · [Resampling](validation/model-robustness.csv)
 
 ## How to run it
 
-Open the [Colab notebook](https://colab.research.google.com/drive/1uZudqeGXAoTzklq_rjhHHIF0VGVJAtbM) and choose **Runtime → Run all**. A fresh run takes about two minutes. The first cell installs scikit-learn 1.6.1, because the boosted models give slightly different probabilities in other releases. The last cell saves the results ZIP. A drift check warns if the City has changed records since December 1, 2026.
+Open the [Colab notebook](https://colab.research.google.com/github/ajoiventures/Finalproject/blob/main/notebooks/Orlando_Vacancy_MVP.ipynb) and choose **Runtime → Run all**. A fresh run takes about two minutes. The first cell installs scikit-learn 1.6.1, because the boosted models give slightly different probabilities in other releases. The last cell saves the results ZIP. A drift check warns if the City has changed records since December 1, 2026.
 
 ## Limitation
 

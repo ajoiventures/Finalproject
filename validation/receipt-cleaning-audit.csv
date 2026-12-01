@@ -1,7 +1,7 @@
 ,count
-license lines,40046
-cases,37512
+license lines,40054
+cases,37520
 dropped: lines disagree,747
-dropped: no opening date or opened after the cutoff,79
+dropped: no opening date or opened after the cutoff,87
 dropped: closed before opening,224
 cases kept,36462

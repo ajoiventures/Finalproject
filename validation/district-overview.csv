@@ -1,13 +1,13 @@
 district,leading_opening_type,chance,buildings_to_check,businesses_scored,mean_closure_risk,retail_vacancy_pct
-Audubon Park Garden District,Retail Trade,0.3068654109328029,5,32,0.013694525204084476,1.2
-City District,"Professional, Scientific, and Technical Services",0.5850856428583633,15,852,0.02493820523804977,16.6
-College Park,Other Services (except Public Administration),0.2323944059757313,9,195,0.018498506372575583,1.8
-Curry Ford West,Other Services (except Public Administration),0.4142838350803667,8,91,0.02061915506495574,4.1
-Gateway District,Health Care and Social Assistance,0.23918961169246644,15,300,0.014792308255088616,6.2
-Ivanhoe Village,Health Care and Social Assistance,0.6317436238937668,13,273,0.016857774829694257,0.0
-Mills 50 District,Health Care and Social Assistance,0.3008261952373748,24,367,0.015146325822216164,1.1
-Parramore District,Health Care and Social Assistance,0.15936213976919592,5,145,0.018772096556999983,8.1
-SoDo District,Health Care and Social Assistance,0.683781622217018,18,423,0.018047133957917544,0.0
-The Milk District,Other Services (except Public Administration),0.18716432901592403,16,213,0.015797280557901083,6.3
-Thornton Park District,"Professional, Scientific, and Technical Services",0.6638303313957392,5,263,0.022126093269753594,2.1
-West Lakes District,Accommodation and Food Services,0.22071780013808573,13,261,0.02076020090039621,0.3
+Audubon Park Garden District,Retail Trade,0.3025963428332087,5,32,0.013694525204084476,1.2
+City District,"Professional, Scientific, and Technical Services",0.5734326495631012,15,852,0.02493820523804977,16.6
+College Park,Other Services (except Public Administration),0.23656497101599086,9,195,0.018498506372575583,1.8
+Curry Ford West,Other Services (except Public Administration),0.4275484000750167,8,91,0.02061915506495574,4.1
+Gateway District,Other Services (except Public Administration),0.23497544576921697,15,300,0.014792308255088616,6.2
+Ivanhoe Village,Health Care and Social Assistance,0.5960533562434508,13,273,0.016857774829694257,0.0
+Mills 50 District,Health Care and Social Assistance,0.29358092346206793,24,367,0.015146325822216164,1.1
+Parramore District,Health Care and Social Assistance,0.15812715190705925,5,145,0.018772096556999983,8.1
+SoDo District,Health Care and Social Assistance,0.7077845080649741,18,423,0.018047133957917544,0.0
+The Milk District,Other Services (except Public Administration),0.18553388870409815,16,213,0.015797280557901083,6.3
+Thornton Park District,"Professional, Scientific, and Technical Services",0.6267940379525531,5,263,0.022126093269753594,2.1
+West Lakes District,Accommodation and Food Services,0.21152149590468025,13,261,0.02076020090039621,0.3

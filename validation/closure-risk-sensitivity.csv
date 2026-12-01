@@ -1,0 +1,3 @@
+holdout,method,log_loss,roc_auc,observed_to_predicted,released
+January–October 2026,Blended logistic and boosted model,0.08783875486558788,0.6633763791961232,1.2337166690564738,True
+January–September 2026,Blended logistic and boosted model,0.09396015333848282,0.6480178292648258,1.2675770682414667,False

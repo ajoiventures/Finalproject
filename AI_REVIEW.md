@@ -1,6 +1,6 @@
 # Technical review guide · Orlando Main Street Vacancy
 
-Use the [Colab notebook](https://colab.research.google.com/drive/1uZudqeGXAoTzklq_rjhHHIF0VGVJAtbM) to reproduce the complete November 30, 2026 run from the City's live APIs. The same code is readable as plain Python in [src/orlando_pipeline.py](src/orlando_pipeline.py), and every check table is in [validation/](validation/).
+Use the [Colab notebook](https://colab.research.google.com/github/ajoiventures/Finalproject/blob/main/notebooks/Orlando_Vacancy_MVP.ipynb) to reproduce the complete November 30, 2026 run from the City's live APIs. The same code is readable as plain Python in [src/orlando_pipeline.py](src/orlando_pipeline.py), and every check table is in [validation/](validation/).
 
 | Tool | Where to look in the notebook | What to check |
 |---|---|---|
@@ -15,11 +15,12 @@ Use the [Colab notebook](https://colab.research.google.com/drive/1uZudqeGXAoTzkl
 
 ## Known-answer checks
 
-- Today's downloads match the December 1, 2026 counts: 40,127 receipt lines, 132,084 permits and 32,048 code cases. [API drift](validation/api-drift.csv)
+- Today's downloads match the December 1, 2026 counts: 40,135 receipt lines, 132,086 permits and 32,049 code cases. [API drift](validation/api-drift.csv)
 - 36,462 receipt cases remain after cleaning. [Cleaning audit](validation/receipt-cleaning-audit.csv)
 - The 12 districts sum to 146 Vacancy Screen buildings and 3,415 Closure Risk businesses. [District overview](validation/district-overview.csv)
 - Closure Risk predicted 1.47% against 1.81% observed on January–October 2026, with log loss 0.0878 against 0.0910. [Closure Risk checks](validation/closure-risk-checks.csv)
 - Opening Mix probabilities sum to one in each district; holdout log loss is 1.061 against 1.610 on 603 openings. [Opening Mix checks](validation/opening-mix-checks.csv)
+- Closure Risk was rerun with October 2026 treated as incomplete: calibration ratio 1.27, ranking AUC 0.65. [Sensitivity](validation/closure-risk-sensitivity.csv)
 - The Vacancy Screen's permit-signal model beats months-empty history in 89% of 300 resamples. [Resampling](validation/model-robustness.csv)
 
 ## Design decisions a reviewer should know
