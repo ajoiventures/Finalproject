@@ -860,16 +860,44 @@ right.set_title("Holdout · January–October 2026")
 label_bars(right, holdout_rates, "{:.2%}")
 save(figure, "closure-risk.png")
 
-top = opening_mix.groupby("sector").probability.mean().nlargest(6).index
-grid_view = opening_mix.loc[opening_mix.sector.isin(top)].pivot(index="district", columns="industry", values="probability")
-figure, axis = plt.subplots(figsize=(11, 5))
-axis.imshow(grid_view, cmap="Blues", vmin=0, aspect="auto")
-axis.set_xticks(range(grid_view.shape[1]), [c.split(" (")[0].replace(", and", " &") for c in grid_view.columns],
-                rotation=25, ha="right")
-axis.set_yticks(range(len(grid_view)), grid_view.index)
-for (i, j), value in np.ndenumerate(grid_view.to_numpy()):
-    axis.text(j, i, f"{value:.0%}", ha="center", va="center", color="white" if value > 0.35 else INK, fontsize=8)
-axis.set_title("Opening Mix · chance the next recorded opening is each type, December 2026")
+# Every district and every business type, with each district's leader outlined and the evidence behind it.
+LABEL = {"23": "Constr-\nuction", "31-33": "Manufac-\nturing", "42": "Whole-\nsale", "44-45": "Retail\ntrade",
+         "48-49": "Trans-\nport", "51": "Infor-\nmation", "52": "Finance", "53": "Real\nestate", "54": "Profes-\nsional",
+         "56": "Admin.\nsupport", "61": "Educa-\ntion", "62": "Health\ncare", "71": "Arts &\nrecreation",
+         "72": "Food &\nlodging", "81": "Other\nservices"}
+heat = opening_mix.pivot(index="district", columns="sector", values="probability")
+heat = heat[heat.mean().sort_values(ascending=False).index]                      # most common types first
+leader, ranked = heat.idxmax(axis=1), np.sort(heat.to_numpy(), axis=1)
+margin = pd.Series(ranked[:, -1] - ranked[:, -2], index=heat.index)
+heat = heat.loc[heat.max(axis=1).sort_values(ascending=False).index]             # most decided districts first
+year = panel.loc[panel.month.between(FORECAST_MONTH - pd.DateOffset(months=13), FORECAST_MONTH - pd.DateOffset(months=2))]
+openings_12m = year.groupby("district").openings.sum().reindex(heat.index).astype(int)
+shown = pd.concat([heat, heat.mean().to_frame("All 12 districts (average)").T])
+
+figure, axis = plt.subplots(figsize=(17, 8.6))
+image = axis.imshow(shown, cmap="YlGnBu", vmin=0, vmax=0.7, aspect="auto")
+axis.set_xticks(range(shown.shape[1]), [f"{LABEL[c]}\n({c})" for c in shown.columns], fontsize=8.5)
+axis.set_yticks(range(len(shown)), shown.index, fontsize=10)
+axis.tick_params(top=True, labeltop=True, bottom=False, labelbottom=False, length=0)
+axis.axhline(len(heat) - 0.5, color="white", linewidth=4)
+for (i, j), value in np.ndenumerate(shown.to_numpy()):
+    is_leader = i < len(heat) and shown.columns[j] == leader[shown.index[i]]
+    axis.text(j, i, f"{value:.1%}", ha="center", va="center", fontsize=8.5, fontweight="bold" if is_leader else "normal",
+              color="white" if value > 0.38 else INK)
+    if is_leader:
+        axis.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor=WARM, linewidth=2.5))
+for i, district in enumerate(heat.index):
+    axis.text(shown.shape[1] - 0.3, i, f"{openings_12m[district]:>4,}    {margin[district]:>5.1%}",
+              va="center", fontsize=9, color=INK, family="monospace")
+axis.text(shown.shape[1] - 0.3, -0.95, "openings  lead over\nlast year  2nd type", va="bottom", fontsize=8.5, color=INK)
+axis.set_xlim(-0.5, shown.shape[1] + 2.2)
+colorbar = figure.colorbar(image, ax=axis, fraction=0.025, pad=0.01, format=plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+colorbar.set_label("Chance the next recorded opening is this type")
+axis.set_title("Opening Mix · December 2026 · every district and business type (NAICS sector)\n"
+               "Orange box = most likely type. Rows run from the clearest leader to the most even mix. "
+               "Each row sums to 100%.", fontsize=11, loc="left", pad=62)
+for spine in axis.spines.values():
+    spine.set_visible(False)
 save(figure, "opening-mix-districts.png")
 
 college = opening_mix.query("district == 'College Park'").head(6).iloc[::-1]

@@ -73,7 +73,7 @@ Each tool is trained on earlier data, chooses its method on a validation year, a
 | Opening Mix | Boosted supply and demand | 1.061 vs 1.610 | 100% |
 | Vacancy Screen | Permit-signal model | 0.240 vs 0.252 | 89% |
 
-The Vacancy Screen's gain is likely but not certain, because its holdout has about 440 buildings. A model of whether new businesses last a year did not beat the training average and is held back. Seven [stress tests](validation/stress-tests.csv) pass, including one that rewrites the history after June 2026 and confirms the June forecasts do not change. Closure Risk was also checked with October 2026 treated as incomplete: its ranking still beats the baseline, but its calibration ratio rises to 1.27, so its probabilities are best read as a lower bound. [Sensitivity](validation/closure-risk-sensitivity.csv) · [Model checks](validation/) · [Resampling](validation/model-robustness.csv)
+The Vacancy Screen's gain is likely but not certain, because its holdout has about 440 buildings. A model of whether new businesses last a year did not beat the training average and is held back. Seven [stress tests](validation/stress-tests.csv) pass, including one that rewrites the history after June 2026 and confirms the June forecasts do not change. · Closure Risk was also checked with October 2026 treated as incomplete: its ranking still beats the baseline, but its calibration ratio rises to 1.27, so its probabilities are best read as a lower bound. [Sensitivity](validation/closure-risk-sensitivity.csv) · [Model checks](validation/) · [Resampling](validation/model-robustness.csv)
 
 ## How to run it
 
