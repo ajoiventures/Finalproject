@@ -1,0 +1,4 @@
+method,log_loss,holdout_openings,log_loss_validation,selected,released
+Citywide historical mix,1.6098164086718767,603,1.751257177500592,False,False
+Smoothed district mix,1.2446030935390304,603,1.3858833740258436,False,False
+Boosted supply and demand,1.0606647498074675,603,1.3105573684527965,True,True

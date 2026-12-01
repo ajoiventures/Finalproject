@@ -1,0 +1,4 @@
+model,chosen,baseline,share_of_resamples_won,log_loss_gain_low,log_loss_gain_high
+Closure Risk,Blended logistic and boosted model,Citywide recent risk,1.0,0.002393640169160094,0.0039024796574899765
+Opening Mix,Boosted supply and demand,Citywide historical mix,1.0,0.4045416952281335,0.6629237232555077
+Vacancy Screen,Permit-signal model,Share still empty by months empty,0.89,-0.008105329351808936,0.02883688699268053

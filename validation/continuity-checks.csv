@@ -1,0 +1,3 @@
+method,holdout_brier,holdout_cases,holdout_share_lasting
+Training average,0.1412479214695119,728,0.8351648351648352
+Smoothed industry history,0.14275878937145672,728,0.8351648351648352

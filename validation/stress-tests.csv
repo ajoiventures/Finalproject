@@ -1,0 +1,8 @@
+stress test,passed
+Shuffle every receipt line,True
+"Add 1,000 duplicate receipt lines",True
+"Add blank IDs, bad dates and a future opening",True
+Closure Risk forecast for June 2026 ignores rewritten later history,True
+Opening Mix forecast for June 2026 ignores rewritten later history,True
+Vacancy Screen snapshot ignores closures and openings after its date,True
+Vacancy Screen chances stay between 0 and 1,True

@@ -1,0 +1,181 @@
+district,sector,industry,probability,rank,retail_vacancy_pct,resident_spending_share_pct
+Audubon Park Garden District,44-45,Retail Trade,0.3068654109328029,1,1.2,
+Audubon Park Garden District,72,Accommodation and Food Services,0.19461877431571908,2,1.2,
+Audubon Park Garden District,62,Health Care and Social Assistance,0.19142111406088766,3,1.2,
+Audubon Park Garden District,81,Other Services (except Public Administration),0.05323524974233046,4,1.2,
+Audubon Park Garden District,61,Educational Services,0.03815222256078693,5,1.2,
+Audubon Park Garden District,52,Finance and Insurance,0.03371705151894758,6,1.2,
+Audubon Park Garden District,48-49,Transportation and Warehousing,0.027457530062845455,7,1.2,
+Audubon Park Garden District,31-33,Manufacturing,0.024371697381936324,8,1.2,
+Audubon Park Garden District,56,Administrative and Support Services,0.021613268838105187,9,1.2,
+Audubon Park Garden District,53,Real Estate and Rental and Leasing,0.021409040004386516,10,1.2,
+Audubon Park Garden District,23,Construction,0.021352733311588868,11,1.2,
+Audubon Park Garden District,54,"Professional, Scientific, and Technical Services",0.019112034433639177,12,1.2,
+Audubon Park Garden District,42,Wholesale Trade,0.01830849922836319,13,1.2,
+Audubon Park Garden District,71,"Arts, Entertainment, and Recreation",0.016424489007150045,14,1.2,
+Audubon Park Garden District,51,Information,0.011940884600510647,15,1.2,
+City District,54,"Professional, Scientific, and Technical Services",0.5850856428583633,1,16.6,
+City District,23,Construction,0.11485637985129594,2,16.6,
+City District,48-49,Transportation and Warehousing,0.08455468533728987,3,16.6,
+City District,72,Accommodation and Food Services,0.04313514382850705,4,16.6,12.0
+City District,62,Health Care and Social Assistance,0.03464812142957301,5,16.6,6.9
+City District,53,Real Estate and Rental and Leasing,0.02696821614508568,6,16.6,
+City District,56,Administrative and Support Services,0.026560510044354217,7,16.6,
+City District,44-45,Retail Trade,0.026528812788766884,8,16.6,29.0
+City District,52,Finance and Insurance,0.020249096502239012,9,16.6,
+City District,81,Other Services (except Public Administration),0.013326977754432567,10,16.6,
+City District,61,Educational Services,0.012816892248394314,11,16.6,
+City District,71,"Arts, Entertainment, and Recreation",0.00617418514681367,12,16.6,3.9
+City District,42,Wholesale Trade,0.0034257869636176766,13,16.6,
+City District,31-33,Manufacturing,0.0012778818771995793,14,16.6,
+City District,51,Information,0.0003916672240672658,15,16.6,
+College Park,81,Other Services (except Public Administration),0.2323944059757313,1,1.8,
+College Park,54,"Professional, Scientific, and Technical Services",0.23230145093314883,2,1.8,
+College Park,44-45,Retail Trade,0.12546985454248286,3,1.8,31.0
+College Park,62,Health Care and Social Assistance,0.10835249171726168,4,1.8,7.7
+College Park,72,Accommodation and Food Services,0.09311622124477875,5,1.8,11.0
+College Park,23,Construction,0.051920795776842,6,1.8,
+College Park,48-49,Transportation and Warehousing,0.045253466413728516,7,1.8,
+College Park,61,Educational Services,0.03869393294206515,8,1.8,
+College Park,53,Real Estate and Rental and Leasing,0.026009909698061474,9,1.8,
+College Park,52,Finance and Insurance,0.02190736603908921,10,1.8,
+College Park,56,Administrative and Support Services,0.00813876669547987,11,1.8,
+College Park,31-33,Manufacturing,0.00776496868779356,12,1.8,
+College Park,42,Wholesale Trade,0.004587175414093538,13,1.8,
+College Park,71,"Arts, Entertainment, and Recreation",0.0026381543023320307,14,1.8,4.1
+College Park,51,Information,0.0014510396171112123,15,1.8,
+Curry Ford West,81,Other Services (except Public Administration),0.4142838350803667,1,4.1,
+Curry Ford West,44-45,Retail Trade,0.1595317883239577,2,4.1,32.0
+Curry Ford West,72,Accommodation and Food Services,0.13887345539156185,3,4.1,12.0
+Curry Ford West,62,Health Care and Social Assistance,0.09643333265787873,4,4.1,7.3
+Curry Ford West,52,Finance and Insurance,0.039033224126238414,5,4.1,
+Curry Ford West,23,Construction,0.027564495734746054,6,4.1,
+Curry Ford West,61,Educational Services,0.024941003732705653,7,4.1,
+Curry Ford West,56,Administrative and Support Services,0.021398781439847026,8,4.1,
+Curry Ford West,54,"Professional, Scientific, and Technical Services",0.02127186809554025,9,4.1,
+Curry Ford West,48-49,Transportation and Warehousing,0.018383371130588442,10,4.1,
+Curry Ford West,53,Real Estate and Rental and Leasing,0.012815549035859821,11,4.1,
+Curry Ford West,31-33,Manufacturing,0.011889654129636376,12,4.1,
+Curry Ford West,42,Wholesale Trade,0.00694782979605581,13,4.1,
+Curry Ford West,71,"Arts, Entertainment, and Recreation",0.004157588131201256,14,4.1,3.9
+Curry Ford West,51,Information,0.002474223193815957,15,4.1,
+Gateway District,62,Health Care and Social Assistance,0.23918961169246644,1,6.2,7.6
+Gateway District,81,Other Services (except Public Administration),0.21489951291958917,2,6.2,
+Gateway District,44-45,Retail Trade,0.18443976825454184,3,6.2,31.0
+Gateway District,72,Accommodation and Food Services,0.12422937062160959,4,6.2,12.0
+Gateway District,54,"Professional, Scientific, and Technical Services",0.05845151914401523,5,6.2,
+Gateway District,52,Finance and Insurance,0.04357400819433833,6,6.2,
+Gateway District,48-49,Transportation and Warehousing,0.02927992277875977,7,6.2,
+Gateway District,23,Construction,0.027936594711748135,8,6.2,
+Gateway District,61,Educational Services,0.02376534859086396,9,6.2,
+Gateway District,56,Administrative and Support Services,0.02214368279687224,10,6.2,
+Gateway District,53,Real Estate and Rental and Leasing,0.01857774475433729,11,6.2,
+Gateway District,31-33,Manufacturing,0.005200938957018767,12,6.2,
+Gateway District,42,Wholesale Trade,0.005200938957018767,13,6.2,
+Gateway District,71,"Arts, Entertainment, and Recreation",0.0020645478586174574,14,6.2,3.9
+Gateway District,51,Information,0.0010464897682030338,15,6.2,
+Ivanhoe Village,62,Health Care and Social Assistance,0.6317436238937668,1,0.0,7.2
+Ivanhoe Village,54,"Professional, Scientific, and Technical Services",0.190221077072186,2,0.0,
+Ivanhoe Village,44-45,Retail Trade,0.057587638118453285,3,0.0,30.0
+Ivanhoe Village,81,Other Services (except Public Administration),0.031133784514807195,4,0.0,
+Ivanhoe Village,72,Accommodation and Food Services,0.02517544790448877,5,0.0,12.0
+Ivanhoe Village,23,Construction,0.017748509592568747,6,0.0,
+Ivanhoe Village,48-49,Transportation and Warehousing,0.01223943111084636,7,0.0,
+Ivanhoe Village,61,Educational Services,0.008296901609298484,8,0.0,
+Ivanhoe Village,53,Real Estate and Rental and Leasing,0.0071981631718708305,9,0.0,
+Ivanhoe Village,52,Finance and Insurance,0.007131389575157607,10,0.0,
+Ivanhoe Village,42,Wholesale Trade,0.004169018114928875,11,0.0,
+Ivanhoe Village,31-33,Manufacturing,0.0028101523034537042,12,0.0,
+Ivanhoe Village,56,Administrative and Support Services,0.002526651461654269,13,0.0,
+Ivanhoe Village,71,"Arts, Entertainment, and Recreation",0.0015836058220402584,14,0.0,4.0
+Ivanhoe Village,51,Information,0.0004346057344786967,15,0.0,
+Mills 50 District,62,Health Care and Social Assistance,0.3008261952373748,1,1.1,6.7
+Mills 50 District,81,Other Services (except Public Administration),0.17098678696438263,2,1.1,
+Mills 50 District,72,Accommodation and Food Services,0.14723936460800466,3,1.1,12.0
+Mills 50 District,54,"Professional, Scientific, and Technical Services",0.12456379251180076,4,1.1,
+Mills 50 District,44-45,Retail Trade,0.11760877851857918,5,1.1,31.0
+Mills 50 District,23,Construction,0.04070551795574355,6,1.1,
+Mills 50 District,53,Real Estate and Rental and Leasing,0.023752620807370818,7,1.1,
+Mills 50 District,61,Educational Services,0.02099061999052586,8,1.1,
+Mills 50 District,52,Finance and Insurance,0.01491125114843034,9,1.1,
+Mills 50 District,42,Wholesale Trade,0.012306294395652714,10,1.1,
+Mills 50 District,56,Administrative and Support Services,0.008792020654465901,11,1.1,
+Mills 50 District,48-49,Transportation and Warehousing,0.007500518427937439,12,1.1,
+Mills 50 District,31-33,Manufacturing,0.006687644610728877,13,1.1,
+Mills 50 District,71,"Arts, Entertainment, and Recreation",0.002055347593095408,14,1.1,4.1
+Mills 50 District,51,Information,0.0010732465759069939,15,1.1,
+Parramore District,62,Health Care and Social Assistance,0.15936213976919592,1,8.1,7.6
+Parramore District,72,Accommodation and Food Services,0.1469356202014783,2,8.1,12.0
+Parramore District,44-45,Retail Trade,0.12400515977947218,3,8.1,30.0
+Parramore District,54,"Professional, Scientific, and Technical Services",0.11722763279224375,4,8.1,
+Parramore District,81,Other Services (except Public Administration),0.1137305079851306,5,8.1,
+Parramore District,23,Construction,0.08036406782044019,6,8.1,
+Parramore District,48-49,Transportation and Warehousing,0.06770231366382201,7,8.1,
+Parramore District,61,Educational Services,0.04557033017933063,8,8.1,
+Parramore District,42,Wholesale Trade,0.03885844748054678,9,8.1,
+Parramore District,31-33,Manufacturing,0.03231641125334648,10,8.1,
+Parramore District,53,Real Estate and Rental and Leasing,0.029835467281554992,11,8.1,
+Parramore District,56,Administrative and Support Services,0.019891999898107905,12,8.1,
+Parramore District,52,Finance and Insurance,0.017048058681111113,13,8.1,
+Parramore District,71,"Arts, Entertainment, and Recreation",0.0053151365777101105,14,8.1,3.8
+Parramore District,51,Information,0.001836706636509081,15,8.1,
+SoDo District,62,Health Care and Social Assistance,0.683781622217018,1,0.0,7.0
+SoDo District,81,Other Services (except Public Administration),0.12412141463937877,2,0.0,
+SoDo District,44-45,Retail Trade,0.05918910296785067,3,0.0,30.0
+SoDo District,72,Accommodation and Food Services,0.042822643779352236,4,0.0,12.0
+SoDo District,23,Construction,0.021621395575183323,5,0.0,
+SoDo District,42,Wholesale Trade,0.013643444767156855,6,0.0,
+SoDo District,52,Finance and Insurance,0.013275168000138355,7,0.0,
+SoDo District,48-49,Transportation and Warehousing,0.010298279072240448,8,0.0,
+SoDo District,54,"Professional, Scientific, and Technical Services",0.010161069062720794,9,0.0,
+SoDo District,31-33,Manufacturing,0.006676306218024985,10,0.0,
+SoDo District,53,Real Estate and Rental and Leasing,0.006081894202598748,11,0.0,
+SoDo District,61,Educational Services,0.0037435102251054102,12,0.0,
+SoDo District,56,Administrative and Support Services,0.0028941807642236823,13,0.0,
+SoDo District,71,"Arts, Entertainment, and Recreation",0.0013386808192593733,14,0.0,3.9
+SoDo District,51,Information,0.0003512876897483401,15,0.0,
+The Milk District,81,Other Services (except Public Administration),0.18716432901592403,1,6.3,
+The Milk District,44-45,Retail Trade,0.1549069821070704,2,6.3,30.0
+The Milk District,54,"Professional, Scientific, and Technical Services",0.15175149673755287,3,6.3,
+The Milk District,62,Health Care and Social Assistance,0.13013464783773268,4,6.3,7.8
+The Milk District,23,Construction,0.1227796794157754,5,6.3,
+The Milk District,72,Accommodation and Food Services,0.12124554271342954,6,6.3,12.0
+The Milk District,53,Real Estate and Rental and Leasing,0.03905006410113778,7,6.3,
+The Milk District,61,Educational Services,0.021607484763987553,8,6.3,
+The Milk District,52,Finance and Insurance,0.01975786939589741,9,6.3,
+The Milk District,48-49,Transportation and Warehousing,0.015920893893742044,10,6.3,
+The Milk District,56,Administrative and Support Services,0.011886040158286006,11,6.3,
+The Milk District,31-33,Manufacturing,0.009336294242254546,12,6.3,
+The Milk District,42,Wholesale Trade,0.009336294242254546,13,6.3,
+The Milk District,71,"Arts, Entertainment, and Recreation",0.00383398446395455,14,6.3,4.0
+The Milk District,51,Information,0.0012883969110007124,15,6.3,
+Thornton Park District,54,"Professional, Scientific, and Technical Services",0.6638303313957392,1,2.1,
+Thornton Park District,72,Accommodation and Food Services,0.07400621800796987,2,2.1,12.0
+Thornton Park District,81,Other Services (except Public Administration),0.058208253463677716,3,2.1,
+Thornton Park District,23,Construction,0.049766891081920325,4,2.1,
+Thornton Park District,53,Real Estate and Rental and Leasing,0.04842182121861277,5,2.1,
+Thornton Park District,44-45,Retail Trade,0.03444390917557297,6,2.1,29.0
+Thornton Park District,52,Finance and Insurance,0.020445669971470796,7,2.1,
+Thornton Park District,61,Educational Services,0.013277825832929665,8,2.1,
+Thornton Park District,56,Administrative and Support Services,0.010656588704777464,9,2.1,
+Thornton Park District,62,Health Care and Social Assistance,0.0077172504545811905,10,2.1,6.9
+Thornton Park District,48-49,Transportation and Warehousing,0.007663835952702625,11,2.1,
+Thornton Park District,31-33,Manufacturing,0.00539337066590648,12,2.1,
+Thornton Park District,42,Wholesale Trade,0.003148935195386809,13,2.1,
+Thornton Park District,71,"Arts, Entertainment, and Recreation",0.002064400064068153,14,2.1,3.9
+Thornton Park District,51,Information,0.0009546988146838817,15,2.1,
+West Lakes District,72,Accommodation and Food Services,0.22071780013808573,1,0.3,12.0
+West Lakes District,81,Other Services (except Public Administration),0.14032521911549214,2,0.3,
+West Lakes District,62,Health Care and Social Assistance,0.11340825048820301,3,0.3,8.0
+West Lakes District,54,"Professional, Scientific, and Technical Services",0.10860067059023787,4,0.3,
+West Lakes District,44-45,Retail Trade,0.10166637006482755,5,0.3,31.0
+West Lakes District,23,Construction,0.08655723443541023,6,0.3,
+West Lakes District,48-49,Transportation and Warehousing,0.05764338133446696,7,0.3,
+West Lakes District,42,Wholesale Trade,0.042941873305338454,8,0.3,
+West Lakes District,61,Educational Services,0.03762162550321647,9,0.3,
+West Lakes District,31-33,Manufacturing,0.025347823258998457,10,0.3,
+West Lakes District,52,Finance and Insurance,0.024737647392849577,11,0.3,
+West Lakes District,53,Real Estate and Rental and Leasing,0.023091028825368277,12,0.3,
+West Lakes District,56,Administrative and Support Services,0.014518925534611276,13,0.3,
+West Lakes District,71,"Arts, Entertainment, and Recreation",0.0019297303272943868,14,0.3,3.9
+West Lakes District,51,Information,0.0008924196855995975,15,0.3,
