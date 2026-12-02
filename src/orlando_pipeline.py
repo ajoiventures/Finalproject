@@ -880,45 +880,50 @@ shown = pd.concat([heat, heat.mean().to_frame("All 12 districts (average)").T])
 major = [c for c in shown.columns if heat[c].max() >= 0.30]
 minor = [c for c in shown.columns if c not in major]
 
-figure = plt.figure(figsize=(17, 8.8))
-grid = figure.add_gridspec(1, 4, width_ratios=[len(major) * 1.35, len(minor) * 0.78, 1.7, 0.18], wspace=0.04)
-panels = [(figure.add_subplot(grid[0]), major, 0.0, "Types that reach 30% or more in some district"),
-          (figure.add_subplot(grid[1]), minor, 0.05, "All other types (cells under 5% left blank)")]
+figure = plt.figure(figsize=(13.5, 7.2))
+grid = figure.add_gridspec(1, 4, width_ratios=[len(major) * 1.0, len(minor) * 0.52, 1.4, 0.1], wspace=0.03)
+panels = [(figure.add_subplot(grid[0]), major, 0.0, "Types that reach 30% or more somewhere"),
+          (figure.add_subplot(grid[1]), minor, 0.05, "All other types (under 5% left blank)")]
 for axis, columns, floor, heading in panels:
     block = shown[columns]
     axis.imshow(block, cmap=BLUES, norm=shade, aspect="auto")
-    axis.set_xticks(range(len(columns)), [f"{LABEL[c]}\n({c})" for c in columns], fontsize=8.5)
-    axis.tick_params(top=True, labeltop=True, bottom=False, labelbottom=False, length=0)
-    axis.set_yticks(range(len(shown)), shown.index if axis is panels[0][0] else [], fontsize=10)
-    axis.axhline(len(heat) - 0.5, color="white", linewidth=5)
-    axis.set_title(heading, fontsize=10, color=INK, loc="left", pad=40)
+    axis.set_xticks(range(len(columns)), [f"{LABEL[c]}\n({c})" for c in columns], fontsize=8 if floor == 0 else 7)
+    axis.tick_params(top=True, labeltop=True, bottom=False, labelbottom=False, length=0, pad=2)
+    axis.set_yticks(range(len(shown)), shown.index if axis is panels[0][0] else [], fontsize=9.5)
+    axis.axhline(len(heat) - 0.5, color="white", linewidth=4)
+    axis.set_title(heading, fontsize=9.5, color=INK, loc="left", pad=34, fontweight="bold")
     for (i, j), value in np.ndenumerate(block.to_numpy()):
         is_leader = i < len(heat) and columns[j] == leader[shown.index[i]]
         if value >= floor or is_leader:
-            axis.text(j, i, f"{value:.1%}", ha="center", va="center", fontsize=9 if floor == 0 else 8,
+            axis.text(j, i, f"{value:.1%}", ha="center", va="center", fontsize=9 if floor == 0 else 7,
                       fontweight="bold" if is_leader else "normal", color="white" if value > 0.40 else INK)
         if is_leader:
-            axis.add_patch(plt.Rectangle((j - 0.47, i - 0.47), 0.94, 0.94, fill=False, edgecolor=WARM, linewidth=2.5))
+            axis.add_patch(plt.Rectangle((j - 0.47, i - 0.47), 0.94, 0.94, fill=False, edgecolor=WARM, linewidth=2.2))
     for spine in axis.spines.values():
         spine.set_visible(False)
 
 evidence = figure.add_subplot(grid[2])
 evidence.set_xlim(0, 2); evidence.set_ylim(len(shown) - 0.5, -0.5); evidence.axis("off")
-evidence.set_title("Evidence", fontsize=10, color=INK, loc="left", pad=40)
-evidence.text(0.45, -0.75, "openings,\npast year", ha="center", va="bottom", fontsize=8.5, color=INK)
-evidence.text(1.45, -0.75, "lead over\n2nd type", ha="center", va="bottom", fontsize=8.5, color=INK)
+evidence.set_title("Evidence", fontsize=9.5, color=INK, loc="left", pad=34, fontweight="bold")
+evidence.text(0.5, -0.65, "openings,\npast year", ha="center", va="bottom", fontsize=8, color=INK)
+evidence.text(1.5, -0.65, "lead over\n2nd type", ha="center", va="bottom", fontsize=8, color=INK)
 for i, district in enumerate(heat.index):
-    evidence.text(0.45, i, f"{openings_12m[district]:,}", ha="center", va="center", fontsize=9, color=INK)
-    evidence.text(1.45, i, f"{margin[district]:.1%}", ha="center", va="center", fontsize=9, color=INK)
+    evidence.text(0.5, i, f"{openings_12m[district]:,}", ha="center", va="center", fontsize=9, color=INK)
+    evidence.text(1.5, i, f"{margin[district]:.1%}", ha="center", va="center", fontsize=9, color=INK)
 
 scale = figure.add_subplot(grid[3])
 figure.colorbar(plt.cm.ScalarMappable(norm=shade, cmap=BLUES), cax=scale,
-                format=plt.FuncFormatter(lambda v, _: f"{v:.0%}")).set_label("Chance the next recorded opening is this type")
-figure.suptitle("Opening Mix · December 2026 · chance the next recorded opening in each district is each business type",
-                x=0.125, ha="left", fontsize=13, fontweight="bold", color=INK, y=1.045)
-figure.text(0.125, 1.005, "Orange box = the district's most likely type. Rows run from the clearest leader to the most even "
-            "mix; each row adds to 100%. Low counts (Audubon Park: 3 openings) mean less certain shares.",
-            fontsize=9.5, color=INK)
+                format=plt.FuncFormatter(lambda v, _: f"{v:.0%}")).set_label("Chance of this type", fontsize=9)
+scale.tick_params(labelsize=8)
+# Title and note ride on the first panel so the tight layout keeps them snug above the headings.
+lead = panels[0][0]
+lead.annotate("Opening Mix · December 2026 · chance the next recorded opening in each district is each business type",
+              (0, 1), xycoords="axes fraction", xytext=(-150, 70), textcoords="offset points",
+              fontsize=12.5, fontweight="bold", color=INK, annotation_clip=False)
+lead.annotate("Orange box = the district's most likely type. Rows run from the clearest leader to the most even mix; "
+              "each row adds to 100%. Audubon Park has only 3 openings, so its shares are less certain.",
+              (0, 1), xycoords="axes fraction", xytext=(-150, 54), textcoords="offset points",
+              fontsize=9, color=INK, annotation_clip=False)
 save(figure, "opening-mix-districts.png")
 
 college = opening_mix.query("district == 'College Park'").head(6).iloc[::-1]
